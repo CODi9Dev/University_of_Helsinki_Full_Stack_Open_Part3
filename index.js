@@ -1,7 +1,10 @@
 const express = require('express')
+const morgan = require('morgan')
 const app = express()
 
-app.use(express.json())
+app.use(morgan(':method :url :status :res[content-length] - :response-time ms :res-body'))
+
+morgan.token('res-body', (req, res) => JSON.stringify(req.body))
 
 let persons = [
   {
@@ -27,14 +30,13 @@ let persons = [
 ]
 
 const generateNewId = () => {
-  /* const maxId = persons.length > 0
-    ? Math.max(...persons.map(n => n.id))
-    : 0 */
   const maxId = persons.length > 0
     ? Math.floor(Math.random() * 100000)
     : 1
   return maxId
 }
+
+app.use(express.json())
 
 app.get('', (request, response) => {
   response.send('<h1>Persons server</h1>')

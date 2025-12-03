@@ -18,8 +18,8 @@ POST http://localhost:3001/api/persons
 Content-Type: application/json
 
 {
-    "name": "Genís Martínez Figueras",
-    "number": "607 25 09 33"
+    "name": "Jordi Martínez",
+    "number": "123 45 67 89"
 }
 
 ###
